@@ -234,7 +234,7 @@ function build() {
     c.state = m < 100 ? 'online' : m < 240 ? 'delayed' : 'offline';          // uploads are hourly
     c.alert = c.recs.slice(-3).some(r => r.heat_detected);
     c.lastHeat = [...c.recs].reverse().find(r => r.heat_detected)?.recorded_at || null;
-    c.risk = c.latest?.heat_confidence ?? null;
+    c.risk = [...c.recs].reverse().find(r => r.heat_confidence != null)?.heat_confidence ?? null;
     c.ep = episodes(c.recs); c.insem = insemInfo(c);
   });
   const off = Object.values(cows).filter(c => c.state === 'offline').length;
